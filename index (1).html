@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kartavya Dubey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f6;
+      --border: #e4e4e2;
+      --border-strong: #c8c8c5;
+      --text-primary: #1a1a18;
+      --text-secondary: #4a4a47;
+      --text-muted: #8a8a86;
+      --accent: #4f6ef7;
+      --accent-glow: rgba(79, 110, 247, 0.07);
+      --success-bg: #eaf3de;
+      --success-text: #3b6d11;
+      --warning-bg: #faeeda;
+      --warning-text: #854f0b;
+      --radius: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141413;
+        --surface: #1e1e1c;
+        --border: #2e2e2b;
+        --border-strong: #444441;
+        --text-primary: #f0f0ed;
+        --text-secondary: #a0a09c;
+        --text-muted: #606060;
+        --accent: #7b9bff;
+        --accent-glow: rgba(123, 155, 255, 0.08);
+        --success-bg: #173404;
+        --success-text: #c0dd97;
+        --warning-bg: #412402;
+        --warning-text: #fac775;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    /* HERO */
+    .hero { padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+    .hero-name {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+    .hero-title {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+      min-height: 1.4em;
+    }
+    .typed-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.9em;
+      background: var(--text-muted);
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .hero-bio {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 1.1rem;
+      line-height: 1.75;
+      max-width: 500px;
+    }
+    .hero-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 6px 14px;
+      background: transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .link-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-muted);
+      background: var(--surface);
+    }
+    .link-btn i { font-size: 15px; }
+
+    /* SECTIONS */
+    .section { padding-top: 2.75rem; }
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* PROJECTS */
+    .project-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .project {
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .project:hover { border-color: var(--border-strong); }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .project-name { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); }
+    .project-status { font-size: 0.7rem; padding: 2px 9px; border-radius: 20px; white-space: nowrap; margin-top: 2px; }
+    .status-active { background: var(--success-bg); color: var(--success-text); }
+    .status-wip { background: var(--warning-bg); color: var(--warning-text); }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.4rem;
+      line-height: 1.65;
+    }
+    .project-metric {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 0.4rem;
+      font-weight: 500;
+    }
+    .project-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.85rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tech-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.7rem;
+      padding: 2px 9px;
+      border-radius: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .gh-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .gh-link:hover { color: var(--text-primary); }
+    .gh-link i { font-size: 14px; }
+
+    /* STACK */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .skill-group {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+    }
+    .skill-group-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.4rem;
+    }
+    .skill-items { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.8; }
+
+    /* BACKGROUND */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 480px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-item-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 500;
+    }
+    .about-item-val { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-name">Kartavya Dubey</div>
+    <div class="hero-title" id="typed-title"><span class="typed-cursor"></span></div>
+    <div class="hero-bio">
+      I build systems that handle scale — distributed infrastructure, async pipelines, and LLM integrations.
+      Currently finishing my CS degree and looking for backend or ML engineering roles in Bengaluru.
+    </div>
+    <div class="hero-links">
+      <a class="link-btn" href="https://github.com/Kartey426" target="_blank" rel="noopener">
+        <i class="ti ti-brand-github" aria-hidden="true"></i>GitHub
+      </a>
+      <a class="link-btn" href="mailto:kartavyadubey05@gmail.com">
+        <i class="ti ti-mail" aria-hidden="true"></i>Email
+      </a>
+      <a class="link-btn" href="https://linkedin.com/in/kartavya-dubey" target="_blank" rel="noopener">
+        <i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <div class="section fade-in">
+    <div class="section-label">Projects</div>
+    <div class="project-list">
+
+      <div class="project fade-in">
+        <div class="project-top">
+          <div class="project-name">Distributed Rate Limiter</div>
+          <span class="project-status status-active">Live</span>
+        </div>
+        <div class="project-desc">API gateway with atomic Redis Lua scripts for exact enforcement across concurrent workers. No overages, no drift.</div>
+        <div class="project-metric">240K+ concurrent requests · zero overages</div>
+        <div class="project-bottom">
+          <div class="tech-chips">
+            <span class="chip">Go</span><span class="chip">Redis</span><span class="chip">Lua</span><span class="chip">Distributed Systems</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Kartey426/ratelimiter" target="_blank" rel="noopener">
+            <i class="ti ti-brand-github" aria-hidden="true"></i>View repo
+          </a>
+        </div>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-top">
+          <div class="project-name">Aegis</div>
+          <span class="project-status status-wip">In progress</span>
+        </div>
+        <div class="project-desc">Security signal triage pipeline. Deterministic rules handle the routine; LLM escalation only fires on high-risk signals. LangGraph, Redis, Postgres backend.</div>
+        <div class="project-bottom">
+          <div class="tech-chips">
+            <span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">Redis</span><span class="chip">Postgres</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Kartey426/Aegis" target="_blank" rel="noopener">
+            <i class="ti ti-brand-github" aria-hidden="true"></i>View repo
+          </a>
+        </div>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-top">
+          <div class="project-name">3D Player Tracking System</div>
+          <span class="project-status status-active">Complete</span>
+        </div>
+        <div class="project-desc">Multi-camera 3D tracking for live sports. YOLO detection, FastReID re-identification, Kalman filtering for trajectory smoothing. Built at Quidich Innovation Labs.</div>
+        <div class="project-bottom">
+          <div class="tech-chips">
+            <span class="chip">PyTorch</span><span class="chip">YOLO</span><span class="chip">FastReID</span><span class="chip">Kalman Filter</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-top">
+          <div class="project-name">OpenSource-Agent</div>
+          <span class="project-status status-active">Live</span>
+        </div>
+        <div class="project-desc">Ranks GitHub issues by relevance for first-time contributors. Local Ollama/Mistral 7B inference with eval infrastructure against a golden set.</div>
+        <div class="project-bottom">
+          <div class="tech-chips">
+            <span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Mistral 7B</span><span class="chip">LLM Evals</span>
+          </div>
+          <a class="gh-link" href="https://github.com/Kartey426/OpenSource-Agent" target="_blank" rel="noopener">
+            <i class="ti ti-brand-github" aria-hidden="true"></i>View repo
+          </a>
+        </div>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-top">
+          <div class="project-name">MiniRedis</div>
+          <span class="project-status status-active">Complete</span>
+        </div>
+        <div class="project-desc">TCP key-value store built from scratch in C++. Custom event loop, RESP protocol implementation.</div>
+        <div class="project-metric">7K+ req/s · sub-230ms p99</div>
+        <div class="project-bottom">
+          <div class="tech-chips">
+            <span class="chip">C++</span><span class="chip">TCP</span><span class="chip">Systems</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project fade-in">
+        <div class="project-top">
+          <div class="project-name">Screendrop</div>
+          <span class="project-status status-active">Complete</span>
+        </div>
+        <div class="project-desc">WebSocket server for real-time screenshot sync across devices. Sub-second latency.</div>
+        <div class="project-bottom">
+          <div class="tech-chips">
+            <span class="chip">Go</span><span class="chip">WebSocket</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section fade-in">
+    <div class="section-label">Stack</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-items">Go · Python · C++</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Infrastructure</div>
+        <div class="skill-items">Redis · Postgres · Docker</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">ML / AI</div>
+        <div class="skill-items">PyTorch · LangGraph · Ollama</div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Frameworks</div>
+        <div class="skill-items">FastAPI · LangGraph</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section fade-in">
+    <div class="section-label">Background</div>
+    <div class="about-grid">
+      <div class="about-item">
+        <div class="about-item-label">Education</div>
+        <div class="about-item-val">B.E. Computer Science<br>BITS Pilani, Goa · Aug 2026</div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-label">Experience</div>
+        <div class="about-item-val">SDE Intern · Commvault<br>ML Intern · Quidich Innovation Labs</div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-label">Looking for</div>
+        <div class="about-item-val">Backend · Infra · Applied AI<br>Bengaluru, India · Aug 2026</div>
+      </div>
+      <div class="about-item">
+        <div class="about-item-label">Volunteer</div>
+        <div class="about-item-val">Nirmaan Organisation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer fade-in">
+    kartavyadubey05@gmail.com · github.com/Kartey426
+  </div>
+
+</div>
+
+<script>
+  // --- typing animation ---
+  const phrases = [
+    'Backend Engineer · BITS Pilani · Aug 2026',
+    'Go · Python · C++ · Redis',
+    'Distributed Systems · Applied AI'
+  ];
+  const el = document.getElementById('typed-title');
+  let pi = 0, ci = 0, deleting = false;
+  function type() {
+    const phrase = phrases[pi];
+    const cursor = '<span class="typed-cursor"></span>';
+    if (!deleting) {
+      ci++;
+      el.innerHTML = phrase.slice(0, ci) + cursor;
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      ci--;
+      el.innerHTML = phrase.slice(0, ci) + cursor;
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 38 : 65);
+  }
+  setTimeout(type, 500);
+
+  // --- scroll fade-in ---
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // --- mouse glow on project cards ---
+  document.querySelectorAll('.project').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      card.style.background = `radial-gradient(300px circle at ${x}px ${y}px, var(--accent-glow), var(--surface) 70%)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.background = 'var(--surface)';
+    });
+  });
+</script>
+</body>
+</html>
